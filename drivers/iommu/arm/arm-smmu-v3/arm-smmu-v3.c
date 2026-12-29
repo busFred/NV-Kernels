@@ -27,6 +27,7 @@
 #include <linux/pci-ats.h>
 #include <linux/platform_device.h>
 #include <linux/string_choices.h>
+#include <linux/syscore_ops.h>
 #include <kunit/visibility.h>
 #include <uapi/linux/iommufd.h>
 
@@ -4568,6 +4569,32 @@ static void arm_smmu_write_strtab(struct arm_smmu_device *smmu)
 	writel_relaxed(reg, smmu->base + ARM_SMMU_STRTAB_BASE_CFG);
 }
 
+static const u32 arm_smmu_pm_irq_regs[3][3] = {
+	{ ARM_SMMU_GERROR_IRQ_CFG0, ARM_SMMU_GERROR_IRQ_CFG1, ARM_SMMU_GERROR_IRQ_CFG2 },
+	{ ARM_SMMU_EVTQ_IRQ_CFG0, ARM_SMMU_EVTQ_IRQ_CFG1, ARM_SMMU_EVTQ_IRQ_CFG2 },
+	{ ARM_SMMU_PRIQ_IRQ_CFG0, ARM_SMMU_PRIQ_IRQ_CFG1, ARM_SMMU_PRIQ_IRQ_CFG2 },
+};
+
+/* The IRQs stay requested across hibernation, only the register state is lost */
+static int arm_smmu_pm_restore_irqs(struct arm_smmu_device *smmu)
+{
+	int i, ret, n = smmu->features & ARM_SMMU_FEAT_PRI ? 3 : 2;
+
+	ret = arm_smmu_write_reg_sync(smmu, 0, ARM_SMMU_IRQ_CTRL,
+				      ARM_SMMU_IRQ_CTRLACK);
+	if (ret)
+		return ret;
+
+	for (i = 0; i < n; i++) {
+		writeq_relaxed(smmu->pm_irq_cfg0[i], smmu->base + arm_smmu_pm_irq_regs[i][0]);
+		writel_relaxed(smmu->pm_irq_cfg1[i], smmu->base + arm_smmu_pm_irq_regs[i][1]);
+		writel_relaxed(smmu->pm_irq_cfg2[i], smmu->base + arm_smmu_pm_irq_regs[i][2]);
+	}
+
+	return arm_smmu_write_reg_sync(smmu, smmu->pm_irq_ctrl, ARM_SMMU_IRQ_CTRL,
+				       ARM_SMMU_IRQ_CTRLACK);
+}
+
 static int arm_smmu_device_reset(struct arm_smmu_device *smmu)
 {
 	int ret;
@@ -4638,7 +4665,7 @@ reset_queues:
 	 * errors would be visible. Ack everything prior to re-enabling the CMDQ
 	 * as a stale CMDQ_ERR would halt the CMDQ and new command will timeout.
 	 */
-	if (is_kdump_kernel()) {
+	if (is_kdump_kernel() || smmu->pm_restore) {
 		u32 gerror = readl_relaxed(smmu->base + ARM_SMMU_GERROR);
 		u32 gerrorn = readl_relaxed(smmu->base + ARM_SMMU_GERRORN);
 
@@ -4727,7 +4754,10 @@ reset_queues:
 		}
 	}
 
-	ret = arm_smmu_setup_irqs(smmu);
+	if (smmu->pm_restore)
+		ret = arm_smmu_pm_restore_irqs(smmu);
+	else
+		ret = arm_smmu_setup_irqs(smmu);
 	if (ret) {
 		dev_err(smmu->dev, "failed to setup irqs\n");
 		return ret;
@@ -5321,6 +5351,140 @@ err_remove:
 	return ERR_PTR(ret);
 }
 
+/*
+ * Hibernation support.
+ *
+ * The syscore callbacks run on one CPU with interrupts disabled, after all
+ * devices have been frozen and before any of them is restored. They run in the
+ * hibernating kernel before the image is created, and in the kernel that loads
+ * the image before its memory is overwritten. While the SMMU is off it neither
+ * reads its tables nor writes its queues, so memory can be replaced safely.
+ * Afterwards the hardware is programmed again from the state in the image.
+ */
+static LIST_HEAD(arm_smmu_pm_list);
+
+static int arm_smmu_pm_abort_dma(struct arm_smmu_device *smmu)
+{
+	u32 reg, __iomem *gbpa = smmu->base + ARM_SMMU_GBPA;
+	int ret;
+
+	ret = readl_relaxed_poll_timeout_atomic(gbpa, reg, !(reg & GBPA_UPDATE),
+						1, ARM_SMMU_POLL_TIMEOUT_US);
+	if (ret)
+		return ret;
+
+	writel_relaxed(reg | GBPA_ABORT | GBPA_UPDATE, gbpa);
+	return readl_relaxed_poll_timeout_atomic(gbpa, reg, !(reg & GBPA_UPDATE),
+						 1, ARM_SMMU_POLL_TIMEOUT_US);
+}
+
+static void arm_smmu_pm_on(struct arm_smmu_device *smmu)
+{
+	int ret;
+
+	if (!smmu->pm_off)
+		return;
+
+	/* The kernel that loaded the image should have left it off */
+	if (readl_relaxed(smmu->base + ARM_SMMU_CR0) & CR0_SMMUEN) {
+		dev_err(smmu->dev, "still enabled when resuming from hibernation\n");
+		arm_smmu_pm_abort_dma(smmu);
+		arm_smmu_device_disable(smmu);
+	}
+
+	/* The command queue was drained, events and PRIs from before are stale */
+	smmu->cmdq.q.llq.cons = smmu->cmdq.q.llq.prod;
+	smmu->evtq.q.llq.prod = smmu->evtq.q.llq.cons;
+	smmu->priq.q.llq.prod = smmu->priq.q.llq.cons;
+
+	smmu->pm_restore = true;
+	ret = arm_smmu_device_reset(smmu);
+	smmu->pm_restore = false;
+	smmu->pm_off = false;
+	if (ret)
+		dev_err(smmu->dev, "failed to resume from hibernation: %d\n", ret);
+}
+
+static int arm_smmu_pm_off(struct arm_smmu_device *smmu)
+{
+	struct arm_smmu_cmdq_ent cmd = { .opcode = CMDQ_OP_CFGI_ALL };
+	struct arm_smmu_ll_queue llq = {};
+	int i, ret, n = smmu->features & ARM_SMMU_FEAT_PRI ? 3 : 2;
+
+	/* TODO: save and restore the Tegra241 CMDQV state */
+	if (smmu->impl_ops || (smmu->options & ARM_SMMU_OPT_KDUMP_ADOPT))
+		return -EOPNOTSUPP;
+
+	smmu->pm_irq_ctrl = readl_relaxed(smmu->base + ARM_SMMU_IRQ_CTRL);
+	for (i = 0; i < n; i++) {
+		smmu->pm_irq_cfg0[i] = readq_relaxed(smmu->base + arm_smmu_pm_irq_regs[i][0]);
+		smmu->pm_irq_cfg1[i] = readl_relaxed(smmu->base + arm_smmu_pm_irq_regs[i][1]);
+		smmu->pm_irq_cfg2[i] = readl_relaxed(smmu->base + arm_smmu_pm_irq_regs[i][2]);
+	}
+
+	/* Drain the command queue */
+	ret = arm_smmu_cmdq_issue_cmd_with_sync(smmu, &cmd);
+	if (ret)
+		return ret;
+
+	llq.max_n_shift = smmu->cmdq.q.llq.max_n_shift;
+	llq.prod = smmu->cmdq.q.llq.prod;
+	llq.cons = readl_relaxed(smmu->base + ARM_SMMU_CMDQ_CONS);
+	if (!queue_empty(&llq))
+		return -EBUSY;
+
+	ret = arm_smmu_pm_abort_dma(smmu);
+	if (ret)
+		return ret;
+
+	smmu->pm_off = true;
+	return arm_smmu_device_disable(smmu);
+}
+
+static void arm_smmu_pm_resume(void *data)
+{
+	struct arm_smmu_device *smmu;
+
+	list_for_each_entry(smmu, &arm_smmu_pm_list, pm_node)
+		arm_smmu_pm_on(smmu);
+}
+
+static int arm_smmu_pm_suspend(void *data)
+{
+	struct arm_smmu_device *smmu;
+	int ret;
+
+	list_for_each_entry(smmu, &arm_smmu_pm_list, pm_node) {
+		ret = arm_smmu_pm_off(smmu);
+		if (ret) {
+			dev_err(smmu->dev, "refusing to hibernate: %d\n", ret);
+			arm_smmu_pm_resume(NULL);
+			return ret;
+		}
+	}
+	return 0;
+}
+
+static const struct syscore_ops arm_smmu_pm_ops = {
+	.suspend = arm_smmu_pm_suspend,
+	.resume = arm_smmu_pm_resume,
+};
+
+static struct syscore arm_smmu_pm_syscore = {
+	.ops = &arm_smmu_pm_ops,
+};
+
+/*
+ * Registered late, because issuing commands needs timekeeping: it has to be
+ * suspended after the SMMU and resumed before it.
+ */
+static int __init arm_smmu_pm_init(void)
+{
+	register_syscore(&arm_smmu_pm_syscore);
+	return 0;
+}
+late_initcall(arm_smmu_pm_init);
+
 static int arm_smmu_device_probe(struct platform_device *pdev)
 {
 	int irq, ret;
@@ -5432,6 +5596,7 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	list_add_tail(&smmu->pm_node, &arm_smmu_pm_list);
 	return 0;
 }
 
@@ -5439,6 +5604,7 @@ static void arm_smmu_device_remove(struct platform_device *pdev)
 {
 	struct arm_smmu_device *smmu = platform_get_drvdata(pdev);
 
+	list_del(&smmu->pm_node);
 	iommu_device_unregister(&smmu->iommu);
 	iommu_device_sysfs_remove(&smmu->iommu);
 }

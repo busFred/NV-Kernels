@@ -815,6 +815,15 @@ struct arm_smmu_device {
 
 	struct rb_root			streams;
 	struct mutex			streams_mutex;
+
+	/* State saved across hibernation, see arm_smmu_pm_suspend() */
+	struct list_head		pm_node;
+	bool				pm_off;
+	bool				pm_restore;
+	u32				pm_irq_ctrl;
+	u64				pm_irq_cfg0[3];
+	u32				pm_irq_cfg1[3];
+	u32				pm_irq_cfg2[3];
 };
 
 struct arm_smmu_stream {
