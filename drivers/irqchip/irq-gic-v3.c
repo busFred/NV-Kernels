@@ -1317,6 +1317,14 @@ static int gic_check_rdist(unsigned int cpu)
 	return 0;
 }
 
+static int gic_dying_cpu(unsigned int cpu)
+{
+	/* Only for suspend and hibernation, not for regular CPU hotplug */
+	if (cpuhp_tasks_frozen && gic_dist_supports_lpis())
+		its_cpu_suspend();
+	return 0;
+}
+
 static int gic_starting_cpu(unsigned int cpu)
 {
 	gic_cpu_sys_reg_enable();
@@ -1415,7 +1423,7 @@ static void __init gic_smp_init(void)
 
 	cpuhp_setup_state_nocalls(CPUHP_AP_IRQ_GIC_STARTING,
 				  "irqchip/arm/gicv3:starting",
-				  gic_starting_cpu, NULL);
+				  gic_starting_cpu, gic_dying_cpu);
 
 	/* Register all 8 non-secure SGIs */
 	base_sgi = irq_domain_alloc_irqs(gic_data.domain, 8, NUMA_NO_NODE, &sgi_fwspec);

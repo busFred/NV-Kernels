@@ -178,6 +178,7 @@ struct its_device {
 	u32			nr_ites;
 	u32			device_id;
 	bool			shared;
+	unsigned long		*mapped;	/* mapped events, replayed on resume */
 };
 
 static struct {
@@ -1335,6 +1336,8 @@ static void its_send_mapti(struct its_device *dev, u32 irq_id, u32 id)
 	desc.its_mapti_cmd.event_id = id;
 
 	its_send_single_command(dev->its, its_build_mapti_cmd, &desc);
+	if (id < dev->nr_ites)
+		set_bit(id, dev->mapped);
 }
 
 static void its_send_movi(struct its_device *dev,
@@ -1357,6 +1360,8 @@ static void its_send_discard(struct its_device *dev, u32 id)
 	desc.its_discard_cmd.event_id = id;
 
 	its_send_single_command(dev->its, its_build_discard_cmd, &desc);
+	if (id < dev->nr_ites)
+		clear_bit(id, dev->mapped);
 }
 
 static void its_send_invall(struct its_node *its, struct its_collection *col)
@@ -3472,6 +3477,7 @@ static struct its_device *its_create_device(struct its_node *its, u32 dev_id,
 {
 	struct its_device *dev;
 	unsigned long *lpi_map = NULL;
+	unsigned long *mapped;
 	unsigned long flags;
 	u16 *col_map = NULL;
 	void *itt;
@@ -3501,6 +3507,7 @@ static struct its_device *its_create_device(struct its_node *its, u32 dev_id,
 	itt = itt_alloc_pool(its->numa_node, sz);
 
 	dev = kzalloc_obj(*dev);
+	mapped = bitmap_zalloc(nr_ites, GFP_KERNEL);
 
 	if (alloc_lpis) {
 		lpi_map = its_lpi_alloc(nvecs, &lpi_base, &nr_lpis);
@@ -3513,8 +3520,9 @@ static struct its_device *its_create_device(struct its_node *its, u32 dev_id,
 		lpi_base = 0;
 	}
 
-	if (!dev || !itt || !col_map || (!lpi_map && alloc_lpis)) {
+	if (!dev || !itt || !mapped || !col_map || (!lpi_map && alloc_lpis)) {
 		kfree(dev);
+		bitmap_free(mapped);
 		itt_free_pool(itt, sz);
 		bitmap_free(lpi_map);
 		kfree(col_map);
@@ -3527,6 +3535,7 @@ static struct its_device *its_create_device(struct its_node *its, u32 dev_id,
 	dev->itt = itt;
 	dev->itt_sz = sz;
 	dev->nr_ites = nr_ites;
+	dev->mapped = mapped;
 	dev->event_map.lpi_map = lpi_map;
 	dev->event_map.col_map = col_map;
 	dev->event_map.lpi_base = lpi_base;
@@ -3553,6 +3562,7 @@ static void its_free_device(struct its_device *its_dev)
 	list_del(&its_dev->entry);
 	raw_spin_unlock_irqrestore(&its_dev->its->lock, flags);
 	kfree(its_dev->event_map.col_map);
+	bitmap_free(its_dev->mapped);
 	itt_free_pool(its_dev->itt, its_dev->itt_sz);
 	kfree(its_dev);
 }
@@ -5009,6 +5019,129 @@ static void its_enable_quirks(struct its_node *its)
 				     its_quirks, its);
 }
 
+/*
+ * Hibernation support.
+ *
+ * The LPI property and pending tables, the ITTs and the ITS tables live in
+ * memory. The kernel that loads a hibernation image has them at other addresses
+ * than the kernel in the image. The GIC must therefore not use any of them while
+ * the image is created or restored, and has to be pointed to the tables of the
+ * running kernel afterwards. Otherwise interrupts are lost, and the GIC writes
+ * to memory that belongs to somebody else by now.
+ */
+struct its_lpi_save {
+	u64	prop;
+	u64	pend;
+	u64	vprop;
+	bool	off;
+};
+static DEFINE_PER_CPU(struct its_lpi_save, its_lpi_save);
+
+static int its_lpi_tables_off(void)
+{
+	struct its_lpi_save *s = this_cpu_ptr(&its_lpi_save);
+	void __iomem *rbase = gic_data_rdist_rd_base();
+	u32 timeout = USEC_PER_SEC;
+	u32 ctlr = readl_relaxed(rbase + GICR_CTLR);
+
+	s->off = false;
+	if (!(ctlr & GICR_CTLR_ENABLE_LPIS))
+		return 0;
+	if (!(ctlr & GICR_CTLR_CES))
+		return -EOPNOTSUPP;
+
+	s->prop = gicr_read_propbaser(rbase + GICR_PROPBASER);
+	s->pend = gicr_read_pendbaser(rbase + GICR_PENDBASER);
+	if (gic_rdists->has_rvpeid)
+		s->vprop = gicr_read_vpropbaser(gic_data_rdist_vlpi_base() + GICR_VPROPBASER);
+
+	writel_relaxed(ctlr & ~GICR_CTLR_ENABLE_LPIS, rbase + GICR_CTLR);
+	dsb(sy);
+	while (readl_relaxed(rbase + GICR_CTLR) & GICR_CTLR_RWP) {
+		if (!timeout--) {
+			writel_relaxed(ctlr, rbase + GICR_CTLR);
+			return -ETIMEDOUT;
+		}
+		udelay(1);
+	}
+	s->off = true;
+	return 0;
+}
+
+static void its_lpi_tables_on(void)
+{
+	struct its_lpi_save *s = this_cpu_ptr(&its_lpi_save);
+	void __iomem *rbase = gic_data_rdist_rd_base();
+	u32 ctlr;
+
+	if (!s->off)
+		return;
+	ctlr = readl_relaxed(rbase + GICR_CTLR);
+	if (ctlr & GICR_CTLR_ENABLE_LPIS) {
+		pr_err("GICv3: CPU%d: LPIs still enabled when resuming\n", smp_processor_id());
+		writel_relaxed(ctlr & ~GICR_CTLR_ENABLE_LPIS, rbase + GICR_CTLR);
+		dsb(sy);
+		udelay(100);
+	}
+	gicr_write_propbaser(s->prop, rbase + GICR_PROPBASER);
+	gicr_write_pendbaser(s->pend, rbase + GICR_PENDBASER);
+	if (gic_rdists->has_rvpeid)
+		gicr_write_vpropbaser(s->vprop & ~GICR_VPROPBASER_4_1_Z,
+				      gic_data_rdist_vlpi_base() + GICR_VPROPBASER);
+	writel_relaxed(readl_relaxed(rbase + GICR_CTLR) | GICR_CTLR_ENABLE_LPIS, rbase + GICR_CTLR);
+	dsb(sy);
+	s->off = false;
+}
+
+/*
+ * The ITS writes to the ITT of a mapped device, for example on DISCARD. No
+ * device may stay mapped while memory is replaced, so unmap all of them and map
+ * them again on resume. Runs on one CPU with interrupts disabled.
+ */
+static int its_unmap_devices(struct its_node *its)
+{
+	struct its_device *dev;
+
+	list_for_each_entry(dev, &its->its_device_list, entry)
+		if (dev->event_map.vm)
+			return -EBUSY;
+	list_for_each_entry(dev, &its->its_device_list, entry)
+		its_send_mapd(dev, 0);
+	return 0;
+}
+
+static void its_remap_devices(struct its_node *its)
+{
+	int cpu = smp_processor_id();
+	struct its_device *dev;
+	unsigned int id;
+
+	list_for_each_entry(dev, &its->its_device_list, entry) {
+		memset(dev->itt, 0, dev->itt_sz);
+		gic_flush_dcache_to_poc(dev->itt, dev->itt_sz);
+		its_send_mapd(dev, 1);
+		for_each_set_bit(id, dev->mapped, dev->nr_ites) {
+			/* All other CPUs are down, their LPIs moved to this one */
+			dev->event_map.col_map[id] = cpu;
+			its_send_mapti(dev, dev->event_map.lpi_base + id, id);
+		}
+	}
+	its_send_invall(its, &its->collections[cpu]);
+}
+
+/* Called on a CPU that goes down for suspend, undone by its_cpu_init() */
+void its_cpu_suspend(void)
+{
+	int ret;
+
+	if (list_empty(&its_nodes))
+		return;
+	ret = its_lpi_tables_off();
+	if (ret)
+		pr_err("GICv3: CPU%d: failed to disable LPIs for suspend: %d\n",
+		       smp_processor_id(), ret);
+}
+
 static int its_save_disable(void *data)
 {
 	struct its_node *its;
@@ -5020,16 +5153,26 @@ static int its_save_disable(void *data)
 
 		base = its->base;
 		its->ctlr_save = readl_relaxed(base + GITS_CTLR);
+		err = its_unmap_devices(its);
+		if (err) {
+			pr_err("ITS@%pa: refusing to suspend, vLPIs are in use\n", &its->phys_base);
+			goto err;
+		}
 		err = its_force_quiescent(base);
 		if (err) {
 			pr_err("ITS@%pa: failed to quiesce: %d\n",
 			       &its->phys_base, err);
 			writel_relaxed(its->ctlr_save, base + GITS_CTLR);
+			its_remap_devices(its);
 			goto err;
 		}
 
 		its->cbaser_save = gits_read_cbaser(base + GITS_CBASER);
 	}
+
+	err = its_lpi_tables_off();
+	if (err)
+		pr_err("GICv3: refusing to suspend, failed to disable LPIs: %d\n", err);
 
 err:
 	if (err) {
@@ -5038,6 +5181,7 @@ err:
 
 			base = its->base;
 			writel_relaxed(its->ctlr_save, base + GITS_CTLR);
+			its_remap_devices(its);
 		}
 	}
 	raw_spin_unlock(&its_lock);
@@ -5048,9 +5192,11 @@ err:
 static void its_restore_enable(void *data)
 {
 	struct its_node *its;
+	bool tables = this_cpu_read(its_lpi_save.off);
 	int ret;
 
 	raw_spin_lock(&its_lock);
+	its_lpi_tables_on();
 	list_for_each_entry(its, &its_nodes, entry) {
 		void __iomem *base;
 		int i;
@@ -5098,9 +5244,10 @@ static void its_restore_enable(void *data)
 		 * indicated by the col_id being less than the HCC field.
 		 * CID < HCC as specified in the GIC v3 Documentation.
 		 */
-		if (its->collections[smp_processor_id()].col_id <
+		if (tables || its->collections[smp_processor_id()].col_id <
 		    GITS_TYPER_HCC(gic_read_typer(base + GITS_TYPER)))
 			its_cpu_init_collection(its);
+		its_remap_devices(its);
 	}
 	raw_spin_unlock(&its_lock);
 }
@@ -5442,6 +5589,7 @@ int its_cpu_init(void)
 	if (!list_empty(&its_nodes)) {
 		int ret;
 
+		its_lpi_tables_on();
 		ret = redist_disable_lpis();
 		if (ret)
 			return ret;
