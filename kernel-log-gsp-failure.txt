@@ -1,0 +1,413 @@
+<6>[   96.869737] CPU13: Booted secondary processor 0x0000010300 [0x410fd871]
+<6>[   96.871764] CPU13 is up
+<6>[   96.872848] Detected PIPT I-cache on CPU14
+<6>[   96.873177] GICv3: CPU14: found redistributor 10400 region 0:0x0000000006c00000
+<6>[   96.873742] CPU14: Booted secondary processor 0x0000010400 [0x410fd871]
+<6>[   96.875517] CPU14 is up
+<6>[   96.876255] Detected PIPT I-cache on CPU15
+<6>[   96.876581] GICv3: CPU15: found redistributor 10500 region 0:0x0000000006c40000
+<6>[   96.877137] CPU15: Booted secondary processor 0x0000010500 [0x410fd851]
+<6>[   96.878786] CPU15 is up
+<6>[   96.879885] Detected PIPT I-cache on CPU16
+<6>[   96.880211] GICv3: CPU16: found redistributor 10600 region 0:0x0000000006c80000
+<6>[   96.880769] CPU16: Booted secondary processor 0x0000010600 [0x410fd851]
+<6>[   96.882215] CPU16 is up
+<6>[   96.882978] Detected PIPT I-cache on CPU17
+<6>[   96.883304] GICv3: CPU17: found redistributor 10700 region 0:0x0000000006cc0000
+<6>[   96.883862] CPU17: Booted secondary processor 0x0000010700 [0x410fd851]
+<6>[   96.885315] CPU17 is up
+<6>[   96.886088] Detected PIPT I-cache on CPU18
+<6>[   96.886415] GICv3: CPU18: found redistributor 10800 region 0:0x0000000006d00000
+<6>[   96.886973] CPU18: Booted secondary processor 0x0000010800 [0x410fd851]
+<6>[   96.888849] CPU18 is up
+<6>[   96.889968] Detected PIPT I-cache on CPU19
+<6>[   96.890297] GICv3: CPU19: found redistributor 10900 region 0:0x0000000006d40000
+<6>[   96.890853] CPU19: Booted secondary processor 0x0000010900 [0x410fd851]
+<6>[   96.892346] CPU19 is up
+<6>[   96.894135] nvidia 000f:01:00.0: Enabling HDA controller
+<7>[   96.909542] PM: noirq restore of devices complete after 16.584 msecs
+<7>[   96.911583] PM: early restore of devices complete after 1.343 msecs
+<5>[   97.175728] usb usb1: root hub lost power or was reset
+<5>[   97.175807] usb usb3: root hub lost power or was reset
+<5>[   97.175907] usb usb5: root hub lost power or was reset
+<5>[   97.176011] usb usb7: root hub lost power or was reset
+<5>[   97.176015] usb usb8: root hub lost power or was reset
+<5>[   97.176037] usb usb4: root hub lost power or was reset
+<5>[   97.176107] usb usb2: root hub lost power or was reset
+<5>[   97.176108] usb usb9: root hub lost power or was reset
+<5>[   97.176112] usb usb10: root hub lost power or was reset
+<5>[   97.176237] usb usb11: root hub lost power or was reset
+<5>[   97.176239] usb usb6: root hub lost power or was reset
+<5>[   97.176245] usb usb12: root hub lost power or was reset
+<6>[   97.259620] mt7925e 0009:01:00.0: HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
+<6>[   97.438624] usb 4-1: reset SuperSpeed USB device number 2 using xhci-hcd
+<6>[   97.474359] usb 11-2: reset high-speed USB device number 2 using xhci-hcd
+<6>[   97.568355] usb 3-1: reset high-speed USB device number 2 using xhci-hcd
+<6>[   97.607382] mt7925e 0009:01:00.0: WM Firmware Version: ____000000, Build Time: 20261016233029
+<4>[   97.944337] usb 3-1.1: WARN: invalid context state for evaluate context command.
+<6>[   98.014337] usb 3-1.1: reset full-speed USB device number 3 using xhci-hcd
+<7>[   98.115691] Timekeeping suspended for 147.580 seconds
+<6>[   98.153990] wlP9s9: Driver requested disconnection from AP xx:xx:xx:xx:xx:xx
+<3>[   98.612909] r8127 0007:01:00.0 enP7s7: Device reseting!
+<6>[   98.635842] nvme nvme0: 20/0/0 default/read/poll queues
+<4>[   98.795018] usb 3-1.1.6: WARN: invalid context state for evaluate context command.
+<6>[   98.949552] usb 3-1.1.6: reset full-speed USB device number 5 using xhci-hcd
+<4>[   99.113187] usb 3-1.1.1: WARN: invalid context state for evaluate context command.
+<6>[   99.268886] usb 3-1.1.1: reset full-speed USB device number 4 using xhci-hcd
+<7>[   99.445686] PM: restore of devices complete after 2270.275 msecs
+<7>[   99.520724] GFP mask restored
+<7>[   99.556946] PM: hibernation: Hibernation image restored successfully.
+<7>[   99.557830] PM: hibernation: Basic memory bitmaps freed
+<6>[   99.559721] Bluetooth: hci0: HW/SW Version: 0x00000000, Build Time: 20261016233221
+<6>[   99.787688] OOM killer enabled.
+<6>[   99.787834] Restarting tasks: Starting
+<6>[   99.825190] Restarting tasks: Done
+<6>[   99.825775] efivarfs: resyncing variable state
+<6>[   99.835482] efivarfs: finished resyncing variable state
+<6>[   99.837433] PM: hibernation: hibernation exit
+<6>[  100.124745] wlP9s9: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+<6>[  100.239926] wlP9s9: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+<6>[  100.243836] wlP9s9: authenticated
+<6>[  100.249443] wlP9s9: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+<6>[  100.283292] wlP9s9: RX AssocResp from xx:xx:xx:xx:xx:xx (capab=0x1411 status=0 aid=24)
+<6>[  100.323406] wlP9s9: associated
+<7>[  100.326649] wlP9s9: Limiting TX power to 30 (30 - 0) dBm as advertised by xx:xx:xx:xx:xx:xx
+<6>[  101.627537] Bluetooth: hci0: Device setup in 2021513 usecs
+<4>[  101.627856] Bluetooth: hci0: HCI Enhanced Setup Synchronous Connection command is advertised, but not supported.
+<6>[  101.716384] Bluetooth: hci0: AOSP extensions version v1.00
+<6>[  101.716573] Bluetooth: hci0: AOSP quality report is supported
+<12>[  125.179146] PGX-AUTO: round 2: BACK 4 memory OK  session same errors 0 CPUs 20 alarm status 0x02
+<12>[  126.709099] PGX-AUTO: round 2: chip 68.98, 620.85.02
+<12>[  126.714165] PGX-AUTO: round 2: PASSED
+<12>[  126.718857] PGX-AUTO: LOOPEND
+<30>[  144.861403] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+<30>[  144.862663] systemd[1]: Detected architecture arm64.
+<27>[  145.378797] systemd[1]: bpf-restrict-fs: Failed to load BPF object: No such process
+<30>[  145.379100] systemd[1]: Using hardware watchdog 'SBSA Generic Watchdog', version 0, device /dev/watchdog0
+<30>[  145.379822] systemd[1]: Watchdog running with a hardware timeout of 40s.
+<28>[  145.597643] systemd[1]: Configuration file /usr/lib/systemd/system/vpnagentd.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+<29>[  145.598347] systemd[1]: /usr/lib/systemd/system/vpnagentd.service:10: PIDFile= references a path below legacy directory /var/run/, updating /var/run/vpnagentd.pid â†’ /run/vpnagentd.pid; please update the unit file accordingly.
+<12>[  146.715455] PGX-AUTO: watchdog active 40s, alarm caps 0xF7
+<6>[  147.102127] nvidia-modeset: Unloading
+<6>[  147.167085] nvidia-nvlink: Unregistered Nvlink Core, major device number 505
+<6>[  147.330450] nvidia-nvlink: Nvlink Core is being initialized, major device number 505
+<3>[  147.330784] 
+<6>[  147.528719] nvidia 000f:01:00.0: vgaarb: VGA decodes changed: olddecodes=none,decodes=none:owns=none
+<4>[  150.284668] NVRM: loading NVIDIA UNIX Open Kernel Module for aarch64  620.85.02  Release Build  (dvs-builder@U22-I3-AF03-17-6)  Sun Nov 29 13:30:29 UTC 2026
+<4>[  150.287465] nvidia_modeset: disagrees about version of symbol nvidia_get_rm_ops
+<4>[  150.287859] nvidia_modeset: Unknown symbol nvidia_get_rm_ops (err -22)
+<4>[  150.626083] nvidia_modeset: disagrees about version of symbol nvidia_get_rm_ops
+<4>[  150.627171] nvidia_modeset: Unknown symbol nvidia_get_rm_ops (err -22)
+<6>[  150.812133] nvidia-modeset: Loading NVIDIA UNIX Open Kernel Mode Setting Driver for aarch64  620.85.02  Release Build  (dvs-builder@U22-I3-AF03-17-6)  Sun Nov 29 13:17:38 UTC 2026
+<12>[  152.418089] PGX-AUTO: chip 69.86, 620.85.02
+<5>[  156.227838] nvidia 000f:01:00.0: Using 40-bit DMA addresses
+<12>[  157.513202] PGX-AUTO: round 1: alarm set to 100 s, hibernating
+<6>[  158.009204] PM: hibernation: hibernation entry
+<6>[  158.068293] Filesystems sync: 0.003 seconds
+<6>[  158.120529] Freezing user space processes
+<6>[  158.122010] Freezing user space processes completed (elapsed 0.001 seconds)
+<6>[  158.122140] OOM killer disabled.
+<7>[  158.123547] PM: hibernation: Basic memory bitmaps created
+<6>[  158.123716] PM: hibernation: Preallocating image memory
+<4>[  168.648680] workqueue: vmstat_update hogged CPU for >20000us 11 times, consider switching to WQ_UNBOUND
+<6>[  169.636827] PM: hibernation: Allocated 2772115 pages for snapshot
+<6>[  169.637132] PM: hibernation: Allocated 11088460 kbytes in 11.51 seconds (963.37 MB/s)
+<6>[  169.637281] Freezing remaining freezable tasks
+<6>[  169.639018] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+<7>[  169.945862] GFP mask restricted
+<6>[  169.984163] wlP9s9: deauthenticating from xx:xx:xx:xx:xx:xx by local choice (Reason: 3=DEAUTH_LEAVING)
+<7>[  170.352437] PM: freeze of devices complete after 368.890 msecs
+<7>[  170.425838] PM: late freeze of devices complete after 3.527 msecs
+<7>[  170.502468] PM: noirq freeze of devices complete after 3.527 msecs
+<7>[  170.576478] PM: end freeze of devices complete after 154.169 msecs
+<6>[  170.651282] Disabling non-boot CPUs ...
+<6>[  170.699323] psci: CPU19 killed (polled 1 ms)
+<6>[  170.752324] psci: CPU18 killed (polled 1 ms)
+<6>[  170.806306] psci: CPU17 killed (polled 1 ms)
+<6>[  170.860323] psci: CPU16 killed (polled 1 ms)
+<6>[  170.913322] psci: CPU15 killed (polled 1 ms)
+<6>[  170.967308] psci: CPU14 killed (polled 1 ms)
+<6>[  171.021324] psci: CPU13 killed (polled 1 ms)
+<6>[  171.074322] psci: CPU12 killed (polled 1 ms)
+<6>[  171.127322] psci: CPU11 killed (polled 1 ms)
+<6>[  171.181322] psci: CPU10 killed (polled 1 ms)
+<6>[  171.234322] psci: CPU9 killed (polled 1 ms)
+<6>[  171.286322] psci: CPU8 killed (polled 1 ms)
+<6>[  171.338362] psci: CPU7 killed (polled 1 ms)
+<6>[  171.390338] psci: CPU6 killed (polled 1 ms)
+<6>[  171.442329] psci: CPU5 killed (polled 1 ms)
+<6>[  171.497330] psci: CPU4 killed (polled 1 ms)
+<6>[  171.552506] psci: CPU3 killed (polled 1 ms)
+<6>[  171.607336] psci: CPU2 killed (polled 1 ms)
+<6>[  171.661193] psci: CPU1 killed (polled 0 ms)
+<7>[  171.714197] Checking wakeup interrupts
+<7>[  171.759417] Calling arm_smmu_pm_suspend+0x0/0xe0
+<7>[  171.815064] Calling mst_irq_suspend+0x0/0x170
+<7>[  171.867556] Calling acpi_idle_syscore_suspend+0x0/0x250
+<7>[  171.930460] Calling ledtrig_cpu_syscore_suspend+0x0/0x48
+<7>[  171.994396] Calling sched_clock_syscore_suspend+0x0/0x68
+<7>[  172.058316] Calling timekeeping_syscore_suspend+0x0/0x40
+<7>[  172.058316] Calling irq_gc_suspend+0x0/0xa8
+<7>[  172.058316] Calling kvm_suspend+0x0/0x48
+<7>[  172.058316] Calling fw_suspend+0x0/0x28
+<7>[  172.058316] Calling mxc_gpio_syscore_suspend+0x0/0x148
+<7>[  172.058316] Calling pxa_gpio_suspend+0x0/0x2d0
+<7>[  172.058316] Calling cpu_pm_suspend+0x0/0xe0
+<7>[  172.058316] Calling its_save_disable+0x0/0x390
+<7>[  172.058316] PM: hibernation: Creating image
+<7>[  172.058316] PM: hibernation: Need to copy 2706531 pages
+<7>[  172.058316] PM: hibernation: Normal pages needed: 2706531 + 1024, available pages: 29817279
+<6>[  172.058316] hibernate: Restored 0 MTE pages
+<7>[  172.058316] Calling its_restore_enable+0x0/0x4d0
+<7>[  172.058316] Calling cpu_pm_resume+0x0/0x88
+<7>[  172.058316] Calling pxa_gpio_resume+0x0/0x2d8
+<7>[  172.058316] Calling mxc_gpio_syscore_resume+0x0/0x128
+<7>[  172.058316] Calling irqrouter_resume+0x0/0x90
+<7>[  172.058316] Calling kvm_resume+0x0/0x68
+<7>[  172.058316] Calling irq_gc_resume+0x0/0xa8
+<7>[  172.058316] Calling irq_pm_syscore_resume+0x0/0x48
+<7>[  172.058316] Calling timekeeping_syscore_resume+0x0/0x40
+<7>[  172.058316] Calling sched_clock_syscore_resume+0x0/0x88
+<7>[  172.058320] Calling ledtrig_cpu_syscore_resume+0x0/0x48
+<7>[  172.059093] Calling acpi_idle_syscore_resume+0x0/0x190
+<7>[  172.059883] Calling mst_irq_resume+0x0/0x168
+<7>[  172.060579] Calling arm_smmu_pm_resume+0x0/0x1c8
+<6>[  172.061326] arm-smmu-v3 arm-smmu-v3.0.auto: hibernation: set up again
+<6>[  172.062200] arm-smmu-v3 arm-smmu-v3.1.auto: hibernation: set up again
+<6>[  172.063060] arm-smmu-v3 arm-smmu-v3.2.auto: hibernation: set up again
+<6>[  172.065727] Enabling non-boot CPUs ...
+<6>[  172.068139] Detected PIPT I-cache on CPU1
+<6>[  172.068462] GICv3: CPU1: found redistributor 100 region 0:0x00000000068c0000
+<6>[  172.069011] CPU1: Booted secondary processor 0x0000000100 [0x410fd871]
+<6>[  172.070418] CPU1 is up
+<6>[  172.072829] Detected PIPT I-cache on CPU2
+<6>[  172.073146] GICv3: CPU2: found redistributor 200 region 0:0x0000000006900000
+<6>[  172.073692] CPU2: Booted secondary processor 0x0000000200 [0x410fd871]
+<6>[  172.075055] CPU2 is up
+<6>[  172.076727] Detected PIPT I-cache on CPU3
+<6>[  172.077047] GICv3: CPU3: found redistributor 300 region 0:0x0000000006940000
+<6>[  172.077591] CPU3: Booted secondary processor 0x0000000300 [0x410fd871]
+<6>[  172.079012] CPU3 is up
+<6>[  172.080634] Detected PIPT I-cache on CPU4
+<6>[  172.080955] GICv3: CPU4: found redistributor 400 region 0:0x0000000006980000
+<6>[  172.081500] CPU4: Booted secondary processor 0x0000000400 [0x410fd871]
+<6>[  172.083025] CPU4 is up
+<6>[  172.084667] Detected PIPT I-cache on CPU5
+<6>[  172.084979] GICv3: CPU5: found redistributor 500 region 0:0x00000000069c0000
+<6>[  172.085515] CPU5: Booted secondary processor 0x0000000500 [0x410fd851]
+<6>[  172.086688] CPU5 is up
+<6>[  172.087355] Detected PIPT I-cache on CPU6
+<6>[  172.087669] GICv3: CPU6: found redistributor 600 region 0:0x0000000006a00000
+<6>[  172.088203] CPU6: Booted secondary processor 0x0000000600 [0x410fd851]
+<6>[  172.089472] CPU6 is up
+<6>[  172.090133] Detected PIPT I-cache on CPU7
+<6>[  172.090450] GICv3: CPU7: found redistributor 700 region 0:0x0000000006a40000
+<6>[  172.090988] CPU7: Booted secondary processor 0x0000000700 [0x410fd851]
+<6>[  172.092490] CPU7 is up
+<6>[  172.093158] Detected PIPT I-cache on CPU8
+<6>[  172.093476] GICv3: CPU8: found redistributor 800 region 0:0x0000000006a80000
+<6>[  172.094012] CPU8: Booted secondary processor 0x0000000800 [0x410fd851]
+<6>[  172.095521] CPU8 is up
+<6>[  172.096206] Detected PIPT I-cache on CPU9
+<6>[  172.096526] GICv3: CPU9: found redistributor 900 region 0:0x0000000006ac0000
+<6>[  172.097064] CPU9: Booted secondary processor 0x0000000900 [0x410fd851]
+<6>[  172.098583] CPU9 is up
+<6>[  172.099502] Detected PIPT I-cache on CPU10
+<6>[  172.099853] GICv3: CPU10: found redistributor 10000 region 0:0x0000000006b00000
+<6>[  172.100438] CPU10: Booted secondary processor 0x0000010000 [0x410fd871]
+<6>[  172.103168] CPU10 is up
+<6>[  172.104230] Detected PIPT I-cache on CPU11
+<6>[  172.104557] GICv3: CPU11: found redistributor 10100 region 0:0x0000000006b40000
+<6>[  172.105121] CPU11: Booted secondary processor 0x0000010100 [0x410fd871]
+<6>[  172.107001] CPU11 is up
+<6>[  172.107716] Detected PIPT I-cache on CPU12
+<6>[  172.108044] GICv3: CPU12: found redistributor 10200 region 0:0x0000000006b80000
+<6>[  172.108608] CPU12: Booted secondary processor 0x0000010200 [0x410fd871]
+<6>[  172.110339] CPU12 is up
+<6>[  172.111423] Detected PIPT I-cache on CPU13
+<6>[  172.111753] GICv3: CPU13: found redistributor 10300 region 0:0x0000000006bc0000
+<6>[  172.112319] CPU13: Booted secondary processor 0x0000010300 [0x410fd871]
+<6>[  172.114195] CPU13 is up
+<6>[  172.115287] Detected PIPT I-cache on CPU14
+<6>[  172.115621] GICv3: CPU14: found redistributor 10400 region 0:0x0000000006c00000
+<6>[  172.116186] CPU14: Booted secondary processor 0x0000010400 [0x410fd871]
+<6>[  172.118158] CPU14 is up
+<6>[  172.119256] Detected PIPT I-cache on CPU15
+<6>[  172.119582] GICv3: CPU15: found redistributor 10500 region 0:0x0000000006c40000
+<6>[  172.120138] CPU15: Booted secondary processor 0x0000010500 [0x410fd851]
+<6>[  172.122050] CPU15 is up
+<6>[  172.123144] Detected PIPT I-cache on CPU16
+<6>[  172.123472] GICv3: CPU16: found redistributor 10600 region 0:0x0000000006c80000
+<6>[  172.124030] CPU16: Booted secondary processor 0x0000010600 [0x410fd851]
+<6>[  172.125876] CPU16 is up
+<6>[  172.126630] Detected PIPT I-cache on CPU17
+<6>[  172.126957] GICv3: CPU17: found redistributor 10700 region 0:0x0000000006cc0000
+<6>[  172.127515] CPU17: Booted secondary processor 0x0000010700 [0x410fd851]
+<6>[  172.129191] CPU17 is up
+<6>[  172.130309] Detected PIPT I-cache on CPU18
+<6>[  172.130639] GICv3: CPU18: found redistributor 10800 region 0:0x0000000006d00000
+<6>[  172.131197] CPU18: Booted secondary processor 0x0000010800 [0x410fd851]
+<6>[  172.133060] CPU18 is up
+<6>[  172.134176] Detected PIPT I-cache on CPU19
+<6>[  172.134507] GICv3: CPU19: found redistributor 10900 region 0:0x0000000006d40000
+<6>[  172.135064] CPU19: Booted secondary processor 0x0000010900 [0x410fd851]
+<6>[  172.136989] CPU19 is up
+<6>[  172.139620] nvidia 000f:01:00.0: Enabling HDA controller
+<7>[  172.154040] PM: noirq restore of devices complete after 16.438 msecs
+<7>[  172.155898] PM: early restore of devices complete after 0.788 msecs
+<5>[  172.479088] usb usb1: root hub lost power or was reset
+<5>[  172.479177] usb usb3: root hub lost power or was reset
+<5>[  172.479286] usb usb5: root hub lost power or was reset
+<5>[  172.479420] usb usb7: root hub lost power or was reset
+<5>[  172.479428] usb usb9: root hub lost power or was reset
+<5>[  172.479430] usb usb8: root hub lost power or was reset
+<5>[  172.479434] usb usb10: root hub lost power or was reset
+<5>[  172.479468] usb usb2: root hub lost power or was reset
+<5>[  172.479534] usb usb11: root hub lost power or was reset
+<5>[  172.479538] usb usb12: root hub lost power or was reset
+<5>[  172.479554] usb usb4: root hub lost power or was reset
+<5>[  172.479826] usb usb6: root hub lost power or was reset
+<6>[  172.954767] nvme nvme0: 20/0/0 default/read/poll queues
+<7>[  173.181205] Timekeeping suspended for 159.870 seconds
+<4>[  174.181633] snd_hda_acpi NVDA2014:00: azx_get_response timeout, switching to polling mode: last cmd=0x00170500
+<3>[  175.582764] mt7925e 0009:01:00.0: Message 00000010 (seq 4) timeout
+<3>[  175.657191] mt7925e 0009:01:00.0: Failed to get patch semaphore
+<3>[  180.070654] xhci-hcd NVDA8000:04: Error while assigning device slot ID: Command Aborted
+<3>[  180.166590] xhci-hcd NVDA8000:04: Max number of devices this xHCI host supports is 31.
+<3>[  184.078670] xhci-hcd NVDA8000:01: Error while assigning device slot ID: Command Aborted
+<3>[  184.078758] xhci-hcd NVDA8000:01: Error while assigning device slot ID: Command Aborted
+<3>[  184.079241] xhci-hcd NVDA8000:01: Max number of devices this xHCI host supports is 31.
+<3>[  184.368402] xhci-hcd NVDA8000:01: Max number of devices this xHCI host supports is 31.
+<3>[  200.074655] xhci-hcd NVDA8000:01: Error while assigning device slot ID: Command Aborted
+<3>[  200.074746] xhci-hcd NVDA8000:01: Error while assigning device slot ID: Command Aborted
+<3>[  200.074987] xhci-hcd NVDA8000:01: Max number of devices this xHCI host supports is 31.
+<3>[  200.075648] xhci-hcd NVDA8000:04: Error while assigning device slot ID: Command Aborted
+<3>[  200.075758] xhci-hcd NVDA8000:04: Max number of devices this xHCI host supports is 31.
+<6>[  200.075884] usb 11-2: reset high-speed USB device number 2 using xhci-hcd
+<3>[  200.075989] usb 11-2: hub failed to enable device, error -22
+<3>[  200.712807] xhci-hcd NVDA8000:01: Max number of devices this xHCI host supports is 31.
+<3>[  201.414443] usb 4-1: device not accepting address 2, error -22
+<3>[  216.086736] xhci-hcd NVDA8000:01: Error while assigning device slot ID: Command Aborted
+<3>[  216.086756] xhci-hcd NVDA8000:01: Error while assigning device slot ID: Command Aborted
+<3>[  216.087019] xhci-hcd NVDA8000:01: Max number of devices this xHCI host supports is 31.
+<3>[  216.375968] xhci-hcd NVDA8000:01: Max number of devices this xHCI host supports is 31.
+<3>[  218.084917] usb 4-1: device not accepting address 2, error -22
+<3>[  224.089646] xhci-hcd NVDA8000:04: Error while assigning device slot ID: Command Aborted
+<3>[  224.185703] xhci-hcd NVDA8000:04: Max number of devices this xHCI host supports is 31.
+<6>[  224.281526] usb 11-2: reset high-speed USB device number 2 using xhci-hcd
+<3>[  224.366590] usb 11-2: hub failed to enable device, error -22
+<3>[  232.089741] xhci-hcd NVDA8000:01: Error while assigning device slot ID: Command Aborted
+<3>[  232.089757] xhci-hcd NVDA8000:01: Error while assigning device slot ID: Command Aborted
+<3>[  232.090021] xhci-hcd NVDA8000:01: Max number of devices this xHCI host supports is 31.
+<3>[  232.378185] xhci-hcd NVDA8000:01: Max number of devices this xHCI host supports is 31.
+<4>[  232.479640] NVRM: _threadNodeCheckTimeout: _threadNodeCheckTimeout: currentTime: f42304f2ef240 >= f42304f2ef240
+<3>[  232.603101] usb 4-1: device not accepting address 2, error -22
+<4>[  232.603369] NVRM: _threadNodeCheckTimeout: _threadNodeCheckTimeout: Timeout was set to: 30000 msecs!
+<4>[  232.603604] NVRM: kgspBootstrap_GH100: Timeout waiting for lockdown release. It's also possible that bootrom may have failed. RM may not have access to the BR status to be able to say for sure what failed.
+<4>[  232.604050] NVRM: kgspBootstrap_GH100: NV_PGSP_FALCON_MAILBOX0 = 0x0
+<4>[  232.604177] NVRM: kgspBootstrap_GH100: NV_PGSP_FALCON_MAILBOX1 = 0x0
+<4>[  232.604297] NVRM: gpuPowerManagementResume: GSP boot failed at resume (bootMode 0x1): 0x65
+<4>[  232.604419] NVRM: nvAssertFailedNoLog: Assertion failed: 0 @ gpu_suspend.c:283
+<3>[  246.140771] xhci-hcd NVDA8000:01: Error while assigning device slot ID: Command Aborted
+<3>[  246.237048] xhci-hcd NVDA8000:01: Max number of devices this xHCI host supports is 31.
+<3>[  247.060761] usb 4-1: device not accepting address 2, error -22
+<3>[  248.086652] xhci-hcd NVDA8000:04: Error while assigning device slot ID: Command Aborted
+<3>[  248.182965] xhci-hcd NVDA8000:04: Max number of devices this xHCI host supports is 31.
+<6>[  248.281878] usb 11-2: reset high-speed USB device number 2 using xhci-hcd
+<3>[  250.264311] usb 11-2: device not accepting address 2, error -22
+<3>[  268.092652] xhci-hcd NVDA8000:01: Error while assigning device slot ID: Command Aborted
+<3>[  268.192305] xhci-hcd NVDA8000:01: Max number of devices this xHCI host supports is 31.
+<6>[  268.287508] usb 3-1: reset high-speed USB device number 2 using xhci-hcd
+<3>[  268.368547] usb 3-1: hub failed to enable device, error -22
+<3>[  271.198636] xhci-hcd NVDA8000:04: Error while assigning device slot ID: Command Aborted
+<3>[  271.297053] xhci-hcd NVDA8000:04: Max number of devices this xHCI host supports is 31.
+<6>[  271.392991] usb 11-2: reset high-speed USB device number 2 using xhci-hcd
+<3>[  272.017744] usb 11-2: device not accepting address 2, error -22
+<3>[  292.086650] xhci-hcd NVDA8000:01: Error while assigning device slot ID: Command Aborted
+<3>[  292.183356] xhci-hcd NVDA8000:01: Max number of devices this xHCI host supports is 31.
+<6>[  292.280191] usb 3-1: reset high-speed USB device number 2 using xhci-hcd
+<3>[  292.361201] usb 3-1: hub failed to enable device, error -22
+<3>[  298.369631] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+<3>[  298.443411] rcu: 	0-...0: (5 GPs behind) idle=29bc/1/0x4000000000000002 softirq=6350/6350 fqs=199
+<3>[  298.552604] rcu: 	         hardirqs   softirqs   csw/system
+<3>[  298.621244] rcu: 	 number:        0          0            0
+<3>[  298.688849] rcu: 	cputime:        0          0            0   ==> 15299(ms)
+<3>[  298.774134] rcu: 	(detected by 7, t=30406 jiffies, g=102753, q=93 ncpus=20)
+<6>[  298.858380] Sending NMI from CPU 7 to CPUs 0:
+<3>[  308.912877] rcu: rcu_preempt kthread starved for 10030 jiffies! g102753 f0x0 RCU_GP_DOING_FQS(6) ->state=0x0 ->cpu=8
+<3>[  309.039290] rcu: 	Unless rcu_preempt kthread gets sufficient CPU time, OOM is now expected behavior.
+<3>[  309.149694] rcu: RCU grace-period kthread stack dump:
+<6>[  309.213123] task:rcu_preempt     state:I stack:0     pid:15    tgid:15    ppid:2      task_flags:0x208040 flags:0x00000010
+<6>[  309.346249] Call trace:
+<6>[  309.377450]  __switch_to+0x188/0x2f0 (T)
+<6>[  309.425292]  __schedule+0x540/0x1cf0
+<6>[  309.471892]  schedule+0x40/0x110
+<6>[  309.511614]  schedule_timeout+0x90/0x150
+<6>[  309.559456]  rcu_gp_fqs_loop+0x128/0x470
+<6>[  309.607299]  rcu_gp_kthread+0x120/0x188
+<6>[  309.654099]  kthread+0x13c/0x150
+<6>[  309.693621]  ret_from_fork+0x10/0x20
+<3>[  309.739244] rcu: Stack dump where RCU GP kthread last ran:
+<6>[  309.805959] Sending NMI from CPU 7 to CPUs 8:
+<4>[  309.859078] NMI backtrace for cpu 8
+<4>[  309.904417] CPU: 8 UID: 0 PID: 0 Comm: swapper/8 Tainted: G           OE       7.0.14-1028-nvidia-hib #4 PREEMPT(lazy) 
+<4>[  310.033577] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+<4>[  310.098060] Hardware name: LENOVO 30KL0002US/INVALID, BIOS S0QKT0FA 10/21/2026
+<4>[  310.188352] pstate: 81400009 (Nzcv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+<4>[  310.272788] pc : cpuidle_enter_state+0xd8/0x970
+<4>[  310.327910] lr : cpuidle_enter_state+0x2e0/0x970
+<4>[  310.386153] sp : ffff8000801d3d80
+<4>[  310.426715] x29: ffff8000801d3d80 x28: 0000000000000008 x27: 0000000000000001
+<4>[  310.513039] x26: 0000000000000001 x25: 00000048234b1310 x24: 0000000000000001
+<4>[  310.599363] x23: ffff000084b57000 x22: 00000048250a3460 x21: 0000000000000001
+<4>[  310.685687] x20: ffff000084b570a0 x19: ffff000089642400 x18: ffff800080175028
+<4>[  310.773052] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+<4>[  310.860415] x14: ffff000080aaa140 x13: ffff4ef1dbabf000 x12: 0000000000000000
+<4>[  310.947780] x11: 0000000000000000 x10: 0000000000000000 x9 : ffffb12d8ac6a764
+<4>[  311.037029] x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
+<4>[  311.122508] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+<4>[  311.208832] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000000
+<4>[  311.295157] Call trace:
+<4>[  311.325319]  cpuidle_enter_state+0xd8/0x970 (P)
+<4>[  311.381480]  cpuidle_enter+0x44/0x78
+<4>[  311.428079]  do_idle+0x318/0x3c8
+<4>[  311.466764]  cpu_startup_entry+0x44/0x50
+<4>[  311.514607]  secondary_start_kernel+0x130/0x170
+<4>[  311.569730]  __secondary_switched+0xc8/0xd0
+<0>[  311.625629] Kernel panic - not syncing: RCU Stall
+<4>[  311.682057] CPU: 7 UID: 0 PID: 0 Comm: swapper/7 Tainted: G           OE       7.0.14-1028-nvidia-hib #4 PREEMPT(lazy) 
+<4>[  311.812062] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+<4>[  311.876545] Hardware name: LENOVO 30KL0002US/INVALID, BIOS S0QKT0FA 10/21/2026
+<4>[  311.963909] Call trace:
+<4>[  311.996150]  show_stack+0x24/0x50 (C)
+<4>[  312.043801]  dump_stack_lvl+0xe0/0x140
+<4>[  312.088714]  dump_stack+0x1c/0x38
+<4>[  312.129276]  vpanic+0x4e8/0x5b0
+<4>[  312.167758]  panic+0x6c/0x78
+<4>[  312.204159]  rcu_sched_clock_irq+0x157c/0x1850
+<4>[  312.259282]  update_process_times+0x88/0x130
+<4>[  312.312325]  tick_nohz_handler+0xac/0x268
+<4>[  312.363287]  __hrtimer_run_queues+0x158/0x428
+<4>[  312.416330]  hrtimer_interrupt+0xfc/0x288
+<4>[  312.465211]  arch_timer_handler_phys+0x50/0x80
+<4>[  312.519294]  handle_percpu_devid_irq+0xc0/0x3c0
+<4>[  312.574417]  handle_irq_desc+0x58/0x98
+<4>[  312.620179]  generic_handle_domain_irq+0x24/0x50
+<4>[  312.678422]  gic_handle_irq+0x19c/0x3d0
+<4>[  312.726264]  call_on_irq_stack+0x48/0x68
+<4>[  312.774107]  do_interrupt_handler+0xb0/0xc0
+<4>[  312.825069]  el1_interrupt+0x50/0xe0
+<4>[  312.868751]  el1h_64_irq_handler+0x1c/0x40
+<4>[  312.918673]  el1h_64_irq+0x84/0x88
+<4>[  312.962356]  cpuidle_enter_state+0xd8/0x970 (P)
+<4>[  313.020400]  cpuidle_enter+0x44/0x78
+<4>[  313.064280]  do_idle+0x318/0x3c8
+<4>[  313.103802]  cpu_startup_entry+0x44/0x50
+<4>[  313.151644]  secondary_start_kernel+0x130/0x170
+<4>[  313.207807]  __secondary_switched+0xc8/0xd0
+<2>[  313.258771] SMP: stopping secondary CPUs
+<4>[  314.458226] SMP: failed to stop secondary CPUs 0
+<0>[  314.515168] Kernel Offset: 0x312d0aa10000 from 0xffff800080000000
+<0>[  314.588993] PHYS_OFFSET: 0x80000000
+<0>[  314.632675] CPU features: 0x5400000,001e00c5,d36305a1,357ff667
+<0>[  314.703399] Memory Limit: none
